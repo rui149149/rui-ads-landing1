@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rui São José | Especialista em Tráfego Digital</title>
+    <style>
+        /* RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #cbd5e1; /* Texto claro */
+            background-color: #020617; /* Fundo muito escuro */
+            overflow-x: hidden;
+        }
+
+        /* TIPOGRAFIA & CORES */
+        h1, h2, h3, h4 { color: #f8fafc; font-weight: 700; line-height: 1.2; }
+        .text-highlight { color: #3b82f6; /* Azul vibrante */ }
+        .text-gradient {
+            background: linear-gradient(to right, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ESTRUTURA GERAL */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 0;
+        }
+
+        /* NAVEGAÇÃO */
+        nav {
+            background-color: rgba(2, 6, 23, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0; width: 100%; z-index: 50;
+            border-bottom: 1px solid #1e293b;
+        }
+        .nav-content {
+            display: flex; justify-content: space-between; align-items: center;
+            height: 80px; width: 90%; max-width: 1200px; margin: 0 auto;
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; color: #f8fafc; text-decoration: none; letter-spacing: -0.5px; }
+        .logo span { color: #3b82f6; }
+
+        /* BOTÕES */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 1rem 2rem; border-radius: 8px; font-weight: 600;
+            text-decoration: none; transition: all 0.3s ease; font-size: 1.1rem; border: none; cursor: pointer;
+        }
+        .btn-primary { background-color: #3b82f6; color: white; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+        .btn-primary:hover { background-color: #2563eb; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6); }
+        .btn-whatsapp { background-color: #25D366; color: white; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
+        .btn-whatsapp:hover { background-color: #1ea952; transform: translateY(-2px); }
+
+        /* HERO SECTION (Split Layout c/ Imagem) */
+        .hero { padding: 10rem 0 6rem; position: relative; overflow: hidden; }
+        .hero-bg-glow {
+            position: absolute; top: -10%; left: -10%; width: 50vw; height: 50vw;
+            background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, rgba(2,6,23,0) 70%);
+            z-index: -1;
+        }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .hero-text h1 { font-size: 3.5rem; margin-bottom: 1.5rem; letter-spacing: -1px; }
+        .hero-text p { font-size: 1.2rem; margin-bottom: 2.5rem; color: #94a3b8; }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .hero-image-container { position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5); border: 1px solid #1e293b; background-color: #ffffff; padding: 1rem; display: flex; align-items: center; justify-content: center; }
+        .hero-image-container img { width: 100%; height: auto; display: block; transition: 0.5s; object-fit: contain; }
+        .hero-image-container:hover img { transform: scale(1.02); }
+
+        /* LOGOS BAR (Plataformas) */
+        .platforms { background-color: #0f172a; padding: 3rem 0; border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b; text-align: center; }
+        .platforms p { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: #64748b; margin-bottom: 1.5rem; font-weight: 600; }
+        .logos-grid { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; align-items: center; opacity: 0.7; }
+        .logos-grid span { font-size: 1.5rem; font-weight: 700; color: #f8fafc; display: flex; align-items: center; gap: 10px; }
+
+        /* SERVIÇOS */
+        .section-header { text-align: center; margin-bottom: 4rem; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .service-card {
+            background-color: #0f172a; padding: 2.5rem; border-radius: 16px; border: 1px solid #1e293b;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .service-card:hover { transform: translateY(-5px); border-color: #3b82f6; box-shadow: 0 10px 30px rgba(59, 130, 246, 0.1); }
+        .service-icon { width: 60px; height: 60px; background-color: rgba(59, 130, 246, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; color: #3b82f6; }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+
+        /* SOBRE MIM (Imagem + Texto) */
+        .about-section { background-color: #0f172a; border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b; }
+        .about-grid { display: grid; grid-template-columns: 2fr 3fr; gap: 4rem; align-items: center; }
+        .about-image { border-radius: 16px; overflow: hidden; border: 1px solid #1e293b; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .about-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .about-text h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .about-text p { margin-bottom: 1.5rem; font-size: 1.1rem; color: #94a3b8; }
+        
+        /* RESULTADOS / MÉTRICAS */
+        .metrics { display: flex; gap: 2rem; margin-top: 2rem; }
+        .metric-item h4 { font-size: 2rem; color: #3b82f6; margin-bottom: 0.2rem; }
+        .metric-item p { font-size: 0.9rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* CONTACTO FINAL */
+        .cta-section { text-align: center; padding: 6rem 0; position: relative; }
+        .cta-box {
+            background: linear-gradient(145deg, #0f172a, #020617); border: 1px solid #1e293b;
+            padding: 4rem 2rem; border-radius: 24px; max-width: 800px; margin: 0 auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .cta-box h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .cta-box p { font-size: 1.2rem; color: #94a3b8; margin-bottom: 3rem; }
+        
+        .contact-methods { display: flex; flex-direction: column; gap: 1.5rem; max-width: 400px; margin: 0 auto; }
+
+        /* FOOTER */
+        footer { text-align: center; padding: 2rem 0; border-top: 1px solid #1e293b; color: #64748b; font-size: 0.9rem; }
+
+        /* WHATSAPP FLUTUANTE */
+        .float-whatsapp {
+            position: fixed; width: 60px; height: 60px; bottom: 40px; right: 40px;
+            background-color: #25d366; color: #FFF; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0px 4px 15px rgba(37, 211, 102, 0.4); z-index: 100;
+            transition: transform 0.3s;
+        }
+        .float-whatsapp:hover { transform: scale(1.1); }
+
+        /* RESPONSIVO */
+        @media (max-width: 992px) {
+            .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .hero-text { text-align: center; }
+            .hero-buttons { justify-content: center; }
+            .about-image { max-width: 400px; margin: 0 auto; }
+            .metrics { justify-content: center; }
+            .hero { padding: 8rem 0 4rem; }
+            .hero-text h1 { font-size: 2.8rem; }
+        }
+        @media (max-width: 768px) {
+            .float-whatsapp { bottom: 20px; right: 20px; }
+            .cta-box { padding: 3rem 1.5rem; }
+            .section-header h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGAÇÃO -->
+    <nav>
+        <div class="nav-content">
+            <a href="#" class="logo">Rui<span>Ads</span></a>
+            <a href="https://wa.me/351938125389?text=Olá Rui! Visitei a tua página e gostaria de falar sobre a gestão de tráfego do meu negócio." target="_blank" class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size: 1rem;">
+                Falar Agora
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-bg-glow"></div>
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>Transforme Cliques em Clientes e <span class="text-gradient">Escale as Vendas</span></h1>
+                <p>O seu negócio precisa de previsibilidade. Desenvolvo campanhas de tráfego pago baseadas em dados para garantir que investe nos canais certos e obtém o máximo Retorno sobre o Investimento (ROI).</p>
+                <div class="hero-buttons">
+                    <a href="mailto:rui149@gmail.com?subject=Agendar Reunião de Diagnóstico" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        Pedir Proposta
+                    </a>
+                    <a href="https://wa.me/351938125389?text=Olá Rui! Visitei a tua página e gostaria de falar sobre a gestão de tráfego do meu negócio." target="_blank" class="btn btn-whatsapp">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.004-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <!-- Logótipo Rui São José -->
+                <img src="WhatsApp Image 2026-03-17 at 17.43.59.jpeg" alt="Logótipo Rui São José - Gestão de Anúncios Online">
+            </div>
+        </div>
+    </header>
+
+    <!-- FAIXA DE PLATAFORMAS -->
+    <div class="platforms">
+        <div class="container" style="padding: 0;">
+            <p>Plataformas que domino para escalar o seu negócio</p>
+            <div class="logos-grid">
+                <span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
+                    Google Ads
+                </span>
+                <span>
+                    <!-- Símbolo do Facebook -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    Facebook Ads
+                </span>
+                <span>
+                    <!-- Símbolo do Instagram -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    Instagram Ads
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVIÇOS / METODOLOGIA -->
+    <section class="container" style="padding-top: 8rem;">
+        <div class="section-header">
+            <h2>Não compre cliques. <br><span class="text-gradient">Compre clientes.</span></h2>
+            <p style="color: #94a3b8; font-size: 1.1rem;">A minha metodologia não se resume a apertar botões. Analiso a jornada do seu cliente para implementar a estratégia que traz melhor retorno.</p>
+        </div>
+        
+        <div class="services-grid">
+            <!-- Card Google -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </div>
+                <h3>Pesquisa de Alta Intenção</h3>
+                <p>Capturo a atenção de quem já está no Google à procura do seu serviço. Campanhas cirúrgicas para pessoas prontas a comprar.</p>
+            </div>
+            
+            <!-- Card Meta -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M19 5v.01"/></svg>
+                </div>
+                <h3>Geração de Desejo (Social)</h3>
+                <p>Anúncios altamente segmentados no Facebook e Instagram. Encontro o seu cliente ideal antes mesmo de ele saber que precisa de si.</p>
+            </div>
+
+            <!-- Card Otimização -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                </div>
+                <h3>Otimização Diária de ROI</h3>
+                <p>Monitorização diária das suas métricas. Corto o que dá prejuízo e escalo o que traz lucro, baixando o seu Custo Por Aquisição (CPA).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE MIM -->
+    <section class="about-section">
+        <div class="container about-grid">
+            <div class="about-image">
+                <!-- Fotografia de Rui São José inserida aqui -->
+                <img src="1676545191285.jpg" alt="Fotografia de Rui São José">
+            </div>
+            <div class="about-text">
+                <h2 class="text-gradient">O seu parceiro de crescimento</h2>
+                <p>Muito prazer, sou o <strong>Rui São José</strong>.</p>
+                <p>Percebi cedo que muitos negócios têm produtos e serviços incríveis, mas falham porque as pessoas certas não sabem que eles existem. Ou pior: gastam fortunas em agências que só mostram métricas de vaidade ("Gostos" e "Impressões").</p>
+                <p>O meu trabalho como Gestor de Tráfego é um só: <strong>ligar a sua solução ao problema do seu cliente da forma mais barata e escalável possível.</strong> Eu trato dos números e da tecnologia; você foca-se em fechar vendas e gerir a sua empresa.</p>
+                
+                <div class="metrics">
+                    <div class="metric-item">
+                        <h4>100%</h4>
+                        <p>Foco em Conversão</p>
+                    </div>
+                    <div class="metric-item">
+                        <h4>24h</h4>
+                        <p>Monitorização de Dados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO / CTA -->
+    <section class="container cta-section">
+        <div class="cta-box">
+            <h2>Vamos construir a sua máquina de vendas?</h2>
+            <p>Se o seu negócio tem capacidade para receber mais clientes, eu tenho a estratégia para os encontrar. Fale comigo hoje mesmo.</p>
+            
+            <div class="contact-methods">
+                <a href="mailto:rui149@gmail.com?subject=Agendar Reunião de Diagnóstico" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    Quero uma proposta (Email)
+                </a>
+                
+                <a href="https://wa.me/351938125389?text=Olá Rui! Visitei a tua página e gostaria de agendar uma reunião de diagnóstico." target="_blank" class="btn btn-whatsapp" style="width: 100%; justify-content: center; background-color: #1e293b; color: white; box-shadow: none; border: 1px solid #334155;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#25D366" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.004-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg>
+                    Falar via WhatsApp (+351 938 125 389)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container" style="padding: 0;">
+            <p>&copy; 2026 Rui São José - Gestão de Tráfego Digital. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLUTUANTE -->
+    <a href="https://wa.me/351938125389?text=Olá Rui! Precisava de informações sobre os teus serviços de gestão de tráfego." class="float-whatsapp" target="_blank" title="Fale comigo no WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.004-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
